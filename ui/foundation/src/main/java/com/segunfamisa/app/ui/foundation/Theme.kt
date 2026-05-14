@@ -1,4 +1,4 @@
-package com.segunfamisa.app.ui.theme
+package com.segunfamisa.app.ui.foundation
 
 import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme

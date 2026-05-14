@@ -1,4 +1,4 @@
-package com.segunfamisa.app.ui.theme
+package com.segunfamisa.app.ui.foundation
 
 import androidx.compose.material3.Typography
 
