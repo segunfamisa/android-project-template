@@ -19,47 +19,35 @@ import androidx.compose.ui.tooling.preview.Preview
 import com.segunfamisa.app.ui.theme.TemplateTheme
 
 class MainActivity : ComponentActivity() {
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
-        setContent {
-            TemplateTheme {
-                Surface(modifier = Modifier.fillMaxSize()) {
-                    Scaffold { innerPadding ->
-                        TemplateHome(
-                            modifier = Modifier
-                                .fillMaxSize()
-                                .padding(innerPadding)
-                        )
-                    }
-                }
-            }
+  override fun onCreate(savedInstanceState: Bundle?) {
+    super.onCreate(savedInstanceState)
+    enableEdgeToEdge()
+    setContent {
+      TemplateTheme {
+        Surface(modifier = Modifier.fillMaxSize()) {
+          Scaffold { innerPadding ->
+            TemplateHome(modifier = Modifier.fillMaxSize().padding(innerPadding))
+          }
         }
+      }
     }
+  }
 }
 
 @Composable
 private fun TemplateHome(modifier: Modifier = Modifier) {
-    Column(
-        modifier = modifier,
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center
-    ) {
-        Text(
-            text = "Android Template",
-            style = MaterialTheme.typography.headlineMedium
-        )
-        Text(
-            text = "com.segunfamisa.app",
-            style = MaterialTheme.typography.bodyMedium
-        )
-    }
+  Column(
+    modifier = modifier,
+    horizontalAlignment = Alignment.CenterHorizontally,
+    verticalArrangement = Arrangement.Center,
+  ) {
+    Text(text = "Android Template", style = MaterialTheme.typography.headlineMedium)
+    Text(text = "com.segunfamisa.app", style = MaterialTheme.typography.bodyMedium)
+  }
 }
 
 @Preview(showBackground = true)
 @Composable
 private fun TemplateHomePreview() {
-    TemplateTheme {
-        TemplateHome(modifier = Modifier.fillMaxSize())
-    }
+  TemplateTheme { TemplateHome(modifier = Modifier.fillMaxSize()) }
 }

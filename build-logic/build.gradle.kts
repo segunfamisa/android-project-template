@@ -1,3 +1,1 @@
-plugins {
-    `kotlin-dsl` apply false
-}
+plugins { `kotlin-dsl` apply false }

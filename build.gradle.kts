@@ -1,1 +1,1 @@
-// Shared build behavior belongs in build-logic convention plugins.
+plugins { id("convention.spotless") }
