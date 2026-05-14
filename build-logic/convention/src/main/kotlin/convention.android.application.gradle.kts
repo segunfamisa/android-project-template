@@ -1,10 +1,8 @@
 import com.android.build.api.dsl.ApplicationExtension
-import org.jetbrains.kotlin.gradle.dsl.JvmTarget
-import org.jetbrains.kotlin.gradle.dsl.KotlinAndroidProjectExtension
 
 plugins {
   id("com.android.application")
-  id("org.jetbrains.kotlin.plugin.compose")
+  id("convention.android.compose")
 }
 
 extensions.configure<ApplicationExtension> {
@@ -22,10 +20,4 @@ extensions.configure<ApplicationExtension> {
     sourceCompatibility = JavaVersion.VERSION_17
     targetCompatibility = JavaVersion.VERSION_17
   }
-
-  buildFeatures { compose = true }
-}
-
-extensions.configure<KotlinAndroidProjectExtension> {
-  compilerOptions { jvmTarget.set(JvmTarget.JVM_17) }
 }
