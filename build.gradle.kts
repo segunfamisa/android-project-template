@@ -1,1 +1,4 @@
-plugins { id("convention.spotless") }
+plugins {
+  id("convention.detekt")
+  id("convention.spotless")
+}
