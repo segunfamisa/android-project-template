@@ -16,17 +16,23 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
+import com.segunfamisa.app.di.AppGraph
 import com.segunfamisa.app.ui.foundation.TemplateTheme
+import dev.zacsweers.metro.createGraph
 
 class MainActivity : ComponentActivity() {
   override fun onCreate(savedInstanceState: Bundle?) {
     super.onCreate(savedInstanceState)
     enableEdgeToEdge()
+    val appGraph = createGraph<AppGraph>()
     setContent {
       TemplateTheme {
         Surface(modifier = Modifier.fillMaxSize()) {
           Scaffold { innerPadding ->
-            TemplateHome(modifier = Modifier.fillMaxSize().padding(innerPadding))
+            TemplateHome(
+              appName = appGraph.appInfo.displayName,
+              modifier = Modifier.fillMaxSize().padding(innerPadding),
+            )
           }
         }
       }
@@ -35,13 +41,13 @@ class MainActivity : ComponentActivity() {
 }
 
 @Composable
-private fun TemplateHome(modifier: Modifier = Modifier) {
+private fun TemplateHome(appName: String, modifier: Modifier = Modifier) {
   Column(
     modifier = modifier,
     horizontalAlignment = Alignment.CenterHorizontally,
     verticalArrangement = Arrangement.Center,
   ) {
-    Text(text = "Android Template", style = MaterialTheme.typography.headlineMedium)
+    Text(text = appName, style = MaterialTheme.typography.headlineMedium)
     Text(text = "com.segunfamisa.app", style = MaterialTheme.typography.bodyMedium)
   }
 }
@@ -49,5 +55,5 @@ private fun TemplateHome(modifier: Modifier = Modifier) {
 @Preview(showBackground = true)
 @Composable
 private fun TemplateHomePreview() {
-  TemplateTheme { TemplateHome(modifier = Modifier.fillMaxSize()) }
+  TemplateTheme { TemplateHome(appName = "Android Template", modifier = Modifier.fillMaxSize()) }
 }

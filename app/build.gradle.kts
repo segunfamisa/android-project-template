@@ -1,4 +1,7 @@
-plugins { id("convention.android.application") }
+plugins {
+  id("convention.android.application")
+  id("convention.metro")
+}
 
 android {
   namespace = "com.segunfamisa.app"

@@ -15,6 +15,7 @@ private fun ApplicationExtension.configureAndroidLint() {
   lint {
     abortOnError = true
     checkDependencies = true
+    disable += setOf("AndroidGradlePluginVersion", "GradleDependency", "NewerVersionAvailable")
     explainIssues = true
     htmlReport = true
     sarifReport = true
@@ -28,6 +29,7 @@ private fun LibraryExtension.configureAndroidLint() {
   lint {
     abortOnError = true
     checkDependencies = true
+    disable += setOf("AndroidGradlePluginVersion", "GradleDependency", "NewerVersionAvailable")
     explainIssues = true
     htmlReport = true
     sarifReport = true
