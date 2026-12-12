@@ -1,9 +1,6 @@
 import com.android.build.api.dsl.LibraryExtension
 
-plugins {
-  id("com.android.library")
-  id("convention.android.compose")
-}
+plugins { id("com.android.library") }
 
 extensions.configure<LibraryExtension> {
   compileSdk { version = release(36) { minorApiLevel = 1 } }

@@ -30,4 +30,6 @@ rootProject.name = "template"
 
 include(":app")
 
+include(":core:coroutines")
+
 include(":ui:foundation")

@@ -14,6 +14,7 @@ android {
 }
 
 dependencies {
+  implementation(project(":core:coroutines"))
   implementation(project(":ui:foundation"))
   implementation(platform(libs.androidx.compose.bom))
   implementation(libs.androidx.activity.compose)

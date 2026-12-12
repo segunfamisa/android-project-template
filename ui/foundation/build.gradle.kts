@@ -1,4 +1,4 @@
-plugins { id("convention.android.library") }
+plugins { id("convention.android.library.compose") }
 
 android { namespace = "com.segunfamisa.app.ui.foundation" }
 
