@@ -4,18 +4,14 @@ plugins { id("com.diffplug.spotless") }
 
 extensions.configure<SpotlessExtension> {
   kotlin {
-    target("**/*.kt")
-    targetExclude("**/build/**/*.kt")
-    ktfmt().googleStyle()
-    trimTrailingWhitespace()
-    endWithNewline()
+    target("src/*/kotlin/**/*.kt", "src/*/java/**/*.kt")
+    targetExclude("**/build/**")
+    ktfmt().googleStyle().configure { it.setRemoveUnusedImports(true) }
   }
 
   kotlinGradle {
-    target("**/*.gradle.kts")
-    targetExclude("**/build/**/*.gradle.kts")
-    ktfmt().googleStyle()
-    trimTrailingWhitespace()
-    endWithNewline()
+    target("*.gradle.kts", "build-logic/**/*.gradle.kts")
+    targetExclude("**/build/**")
+    ktfmt().googleStyle().configure { it.setRemoveUnusedImports(true) }
   }
 }
